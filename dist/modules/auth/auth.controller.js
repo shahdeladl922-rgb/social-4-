@@ -1,0 +1,23 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const authRouter = (0, express_1.Router)();
+const auth_service_1 = __importDefault(require("./auth.service"));
+const validation_1 = require("../../common/middleware/validation");
+const auth_validation_1 = require("./auth.validation");
+const multer_cloud_1 = require("../../common/middleware/multer.cloud");
+const multer_enum_1 = require("../../common/enum/multer.enum");
+authRouter.post("/signup", (0, validation_1.Validation)(auth_validation_1.signUpSchema), auth_service_1.default.signUp);
+// authRouter.post("/test",multer_cloud({}).single("attachment"),AS.test);
+// authRouter.post("/test",multer_cloud({store_type:Store_Eunm.disk}).single("attachment"),AS.test);
+authRouter.post("/test", (0, multer_cloud_1.multer_cloud)({ store_type: multer_enum_1.Store_Eunm.disk }).array("attachments"), auth_service_1.default.test);
+authRouter.patch("/resend-otp", auth_service_1.default.reSendOtp);
+authRouter.patch("/confirm-email", auth_service_1.default.confirmEmail);
+authRouter.post("/login", (0, validation_1.Validation)(auth_validation_1.loginSchema), auth_service_1.default.login);
+authRouter.post("/refresh-token", auth_service_1.default.refreshToken);
+authRouter.post("/signin/gmail", auth_service_1.default.signinWithGmail);
+authRouter.patch("/reset-password", auth_service_1.default.resetPassword);
+exports.default = authRouter;
